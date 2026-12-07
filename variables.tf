@@ -287,3 +287,10 @@ variable "working_directory" {
   description = "A relative path that Terraform will execute within"
   nullable    = false
 }
+
+variable "working_directory_without_vcs" {
+  type        = bool
+  default     = false
+  description = "If true, set the working directory even when no VCS repository is connected, so CLI-driven runs upload the repository root and execute in `working_directory`."
+  nullable    = false
+}

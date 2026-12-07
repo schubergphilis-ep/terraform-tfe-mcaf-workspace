@@ -52,7 +52,7 @@ resource "tfe_workspace" "default" {
   ssh_key_id                     = var.ssh_key_id
   terraform_version              = var.terraform_version
   trigger_patterns               = var.file_triggers_enabled ? local.trigger_patterns : null
-  working_directory              = local.connect_vcs_repo ? var.working_directory : null
+  working_directory              = (local.connect_vcs_repo || var.working_directory_without_vcs) ? var.working_directory : null
   tags                           = var.workspace_tags
 
   dynamic "vcs_repo" {
