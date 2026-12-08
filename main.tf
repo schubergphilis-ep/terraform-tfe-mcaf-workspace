@@ -1,6 +1,9 @@
 locals {
   connect_vcs_repo = var.repository_identifier != null
 
+  # The working directory is only set with a connected VCS repo, unless explicitly requested (e.g. for CLI-driven workspaces).
+  set_working_directory = local.connect_vcs_repo || var.working_directory_without_vcs
+
   # When using trigger patterns, calculate suffix to append to working_directory.
   working_directory_suffix = (
     var.trigger_patterns_working_directory_recursive
@@ -52,7 +55,7 @@ resource "tfe_workspace" "default" {
   ssh_key_id                     = var.ssh_key_id
   terraform_version              = var.terraform_version
   trigger_patterns               = var.file_triggers_enabled ? local.trigger_patterns : null
-  working_directory              = local.connect_vcs_repo ? var.working_directory : null
+  working_directory              = local.set_working_directory ? var.working_directory : null
   tags                           = var.workspace_tags
 
   dynamic "vcs_repo" {

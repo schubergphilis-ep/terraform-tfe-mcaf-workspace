@@ -287,3 +287,10 @@ variable "working_directory" {
   description = "A relative path that Terraform will execute within"
   nullable    = false
 }
+
+variable "working_directory_without_vcs" {
+  type        = bool
+  default     = false
+  description = "By default, `working_directory` is only set on Terraform Cloud workspaces that have a VCS repository connected. If true, it is also set when no VCS repository is connected. CLI-driven runs must then start from a directory whose path ends in `working_directory`; Terraform uploads the directory above it and executes in `working_directory`"
+  nullable    = false
+}

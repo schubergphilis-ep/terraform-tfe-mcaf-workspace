@@ -73,6 +73,57 @@ run "default" {
   }
 }
 
+run "no_repository_identifier_ignores_working_directory" {
+  command = plan
+
+  module {
+    source = "./"
+  }
+
+  variables {
+    name                   = "basic-workspace-${run.setup.random_string}"
+    terraform_organization = "my-test-org"
+
+    working_directory = "terraform/dev"
+  }
+
+  assert {
+    condition     = tfe_workspace.default.working_directory == null
+    error_message = "Expected working_directory to be null when no repository is connected and working_directory_without_vcs is false"
+  }
+}
+
+run "set_working_directory_without_vcs" {
+  command = plan
+
+  module {
+    source = "./"
+  }
+
+  variables {
+    name                   = "basic-workspace-${run.setup.random_string}"
+    terraform_organization = "my-test-org"
+
+    working_directory             = "terraform/dev"
+    working_directory_without_vcs = true
+  }
+
+  assert {
+    condition     = tfe_workspace.default.working_directory == "terraform/dev"
+    error_message = "Expected working_directory to be \"terraform/dev\" when working_directory_without_vcs is true"
+  }
+
+  assert {
+    condition     = length(tfe_workspace.default.vcs_repo) == 0
+    error_message = "Expected no VCS repository to be connected"
+  }
+
+  assert {
+    condition     = tfe_workspace.default.file_triggers_enabled == false
+    error_message = "Expected file_triggers_enabled to be false when no repository is connected"
+  }
+}
+
 run "set_repository_identifier" {
   command = plan
 
