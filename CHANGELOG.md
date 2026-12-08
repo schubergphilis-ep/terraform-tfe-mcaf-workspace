@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.2.0](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/compare/v3.1.0...v3.2.0) (2026-12-08)
+
+
+### 🚀 Features
+
+* add working_directory_without_vcs to set the working directory without a VCS repository ([#4](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/issues/4)) ([f102a61](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/commit/f102a6149d4a084efd253d916db7fa9181cc4e8d))
+
 ## [3.1.0](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/compare/v3.0.1...v3.1.0) (2026-10-12)
 
 
