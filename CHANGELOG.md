@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.3.0](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/compare/v3.2.0...v3.3.0) (2026-12-13)
+
+
+### 🚀 Features
+
+* add terraform_hostname to the VCS submodules for Terraform Enterprise ([#6](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/issues/6)) ([78a3879](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/commit/78a387948cc90b011343c6bdd607136db0a230b1))
+
+
+### 🐛 Fixes
+
+* use map(string) for workspace_tags in the VCS submodules ([#7](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/issues/7)) ([472e1b9](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/commit/472e1b932ef242d9855e79ee3baa6de4129acff9))
+
 ## [3.2.0](https://github.com/schubergphilis-ep/terraform-tfe-mcaf-workspace/compare/v3.1.0...v3.2.0) (2026-12-08)
 
 
