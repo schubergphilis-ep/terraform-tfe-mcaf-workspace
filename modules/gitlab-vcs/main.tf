@@ -15,6 +15,7 @@ resource "gitlab_repository_file" "backend" {
   update_commit_message = "Updated ${var.working_directory}/${var.backend_file_name}"
 
   content = templatefile("${path.module}/../../templates/backends.tf.tpl", {
+    hostname     = var.terraform_hostname,
     organization = var.terraform_organization,
     workspace    = var.name
   })
