@@ -2,6 +2,9 @@
 
 terraform {
   cloud {
+%{ if hostname != null ~}
+    hostname     = "${hostname}"
+%{ endif ~}
     organization = "${organization}"
 
     workspaces {

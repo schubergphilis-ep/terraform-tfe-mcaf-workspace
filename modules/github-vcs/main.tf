@@ -6,6 +6,7 @@ resource "github_repository_file" "backend" {
   repository    = split("/", var.repository_identifier)[1]
 
   content = templatefile("${path.module}/../../templates/backends.tf.tpl", {
+    hostname     = var.terraform_hostname,
     organization = var.terraform_organization,
     workspace    = var.name
   })

@@ -207,6 +207,12 @@ variable "team_access" {
   }
 }
 
+variable "terraform_hostname" {
+  type        = string
+  default     = null
+  description = "Hostname of the Terraform Enterprise instance to set in the generated backend file, e.g. \"tfe.example.com\". Leave null for HCP Terraform"
+}
+
 variable "terraform_organization" {
   type        = string
   description = "The Terraform organization to create the workspace in"
